@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Developer Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <nav class="navbar">
+            <a href="#home" class="logo">dev<span>.</span></a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <div class="nav-buttons">
+                <button id="themeToggle" aria-label="Switch theme">☀</button>
+                <button id="menuToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <!-- Home Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <p class="section-label">BSIT STUDENT · DEVELOPER IN PROGRESS</p>
+
+                <h1>Hi, I'm<br><span>Tadashi Yamagami.</span></h1>
+
+                <h2 class="role">Aspiring Data Scientist<span class="cursor"></span></h2>
+
+                <p class="description">
+                    I enjoy turning ideas into responsive websites
+                    and intuitive mobile applications. I'm learning,
+                    building, and improving one project at a time.
+                </p>
+
+                <div class="buttons">
+                    <a href="#projects" class="btn primary">Explore My Work</a>
+                    <button id="resumeButton" class="btn secondary">My Resume</button>
+                </div>
+            </div>
+
+            <div class="code-card">
+                <div class="code-header">
+                    <span class="circle red"></span>
+                    <span class="circle yellow"></span>
+                    <span class="circle green"></span>
+                    <small>portfolio.js</small>
+                </div>
+
+                <pre><span class="purple">const</span> developer = {
+  name: <span class="green-text">"Tadashi Yamagami"</span>,
+  course: <span class="green-text">"BSIT"</span>,
+  focus: <span class="green-text">"Data Science"</span>,
+  learning: <span class="purple">true</span>,
+  passion: <span class="green-text">"Solving puzzles + Constant Learning"</span>
+};</pre>
+
+                <div class="code-footer">● Ready to build</div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <p class="section-label">01 / ABOUT ME</p>
+            <h2 class="section-title">Get to know me.</h2>
+
+            <div class="about-grid">
+                <div class="card">
+                    <h3>Who I Am</h3>
+                    <p>
+                        I am a Bachelor of Science in Information Technology
+                        student passionate about analyzing data and 
+                        building solutions that make a difference. I enjoy exploring new technologies
+                        and applying them to real-world problems. 
+
+                    </p>
+                    <p>
+                        My goal is to turn messy, raw data into clear insights 
+                        and working models that help people make smarter decisions 
+                        and solve real problems.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>My Interests</h3>
+                    <ul class="interest-list">
+                        <li>Enjoying messy problem-solving</li>
+                        <li>Spotting patterns in numbers</li>
+                        <li>Using data to guide real-world decisions</li>
+                        <li>Database Management</li>
+                        <li>Learning New Technologies</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="section">
+            <p class="section-label">02 / TOOLKIT</p>
+            <h2 class="section-title">Skills & Technologies</h2>
+            <p class="description">Technologies I have explored through coursework and practice.</p>
+
+            <div class="skills-grid">
+                <div class="skill-card"><span>H5</span>HTML</div>
+                <div class="skill-card"><span>CSS</span>CSS</div>
+                <div class="skill-card"><span>JS</span>JavaScript</div>
+                <div class="skill-card"><span>RN</span>React Native</div>
+                <div class="skill-card"><span>PY</span>Python</div>
+                <div class="skill-card"><span>PHP</span>PHP</div>
+                <div class="skill-card"><span>SQL</span>MySQL</div>
+                <div class="skill-card"><span>JV</span>Java</div>
+                <div class="skill-card"><span>GIT</span>Git & GitHub</div>
+                <div class="skill-card"><span>VS</span>VS Code</div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="section">
+            <p class="section-label">03 / SELECTED WORK</p>
+            <h2 class="section-title">Featured Projects</h2>
+            <p class="description">A collection of my academic projects and learning experiences.</p>
+
+            <div class="filters">
+                <button class="filter-btn active" data-filter="All">All</button>
+                <button class="filter-btn" data-filter="Web">Web</button>
+                <button class="filter-btn" data-filter="Mobile">Mobile</button>
+                <button class="filter-btn" data-filter="Networking">Networking</button>
+                <button class="filter-btn" data-filter="Database">Database</button>
+                <button class="filter-btn" data-filter="Desktop">Desktop</button>
+                <button class="filter-btn" data-filter="Hardware">Hardware</button>
+            </div>
+
+            <div class="projects-grid" id="projectContainer">
+                <!-- Project cards are generated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education" class="section">
+            <p class="section-label">04 / MY JOURNEY</p>
+            <h2 class="section-title">Education & Certificates</h2>
+
+            <div class="about-grid">
+                <div class="card">
+                    <span class="tag">Current Education</span>
+                    <h3>Bachelor of Science in Information Technology</h3>
+                    <p>Holy Cross of Davao College</p>
+                    <p>College Student</p>
+                    <p>[Academic Year]</p>
+                </div>
+
+                <div class="card">
+                    <span class="tag">Achievements</span>
+                    <h3>Certificates & Training</h3>
+                    <p>Add your certificates, seminars, workshops, and academic achievements here.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <div class="contact-card">
+                <p class="section-label">05 / CONTACT</p>
+                <h2 class="section-title">Let's build something.</h2>
+                <p>Interested in collaborating or connecting with me?</p>
+
+                <div class="buttons contact-buttons">
+                    <button class="btn primary" data-contact="Email">Email Me</button>
+                    <button class="btn secondary" data-contact="GitHub">GitHub</button>
+                    <button class="btn secondary" data-contact="LinkedIn">LinkedIn</button>
+                </div>
+
+                <p id="contactMessage" aria-live="polite"></p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Your Name. Built with HTML, CSS, and JavaScript.</p>
+        <a href="#home">Back to Top ↑</a>
+    </footer>
+
+    <!-- Project Details Popup -->
+    <dialog id="projectModal">
+        <button id="closeModal" aria-label="Close project details">×</button>
+        <div id="modalContent"></div>
+    </dialog>
+
+</body>
+</html>
