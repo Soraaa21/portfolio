@@ -227,6 +227,20 @@ header {
     transform: rotate(0deg);
 }
 
+.profile-photo-card {
+    width: 100%;
+    max-width: 400px;
+    aspect-ratio: 1;
+    justify-self: center;
+}
+
+.profile-photo-card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
 .code-header {
     display: flex;
     align-items: center;
@@ -695,5 +709,851 @@ dialog::backdrop {
     .reveal {
         opacity: 1;
         transform: none;
+    }
+}
+
+/* Certificate Gallery */
+
+.certificate-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.certificate-card {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    transition: transform 0.3s;
+}
+
+.certificate-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--purple);
+}
+
+.certificate-card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.certificate-card h4 {
+    font-size: 15px;
+    margin-top: 10px;
+}
+
+.certificate-card p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+@media (max-width: 700px) {
+    .certificate-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ========================================
+   ADDITIONAL PORTFOLIO IMPROVEMENTS
+======================================== */
+
+/* Hero Quote */
+.hero-quote {
+    margin-top: 22px;
+    padding-left: 15px;
+    border-left: 3px solid var(--purple);
+    color: var(--purple);
+    font-style: italic;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* Profile Picture */
+.profile-photo-card {
+    width: 100%;
+    max-width: 400px;
+    margin: auto;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--purple);
+    border-radius: 24px;
+    transform: none;
+    box-shadow: 0 15px 50px rgba(128, 96, 232, 0.2);
+}
+
+.profile-photo-card img {
+    display: block;
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.profile-photo-card:hover img {
+    transform: scale(1.04);
+}
+
+.profile-caption {
+    background: var(--card);
+    padding: 22px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+}
+
+.profile-caption h3 {
+    color: var(--text);
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.profile-caption p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Improved Cards */
+.card {
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: var(--purple);
+    box-shadow: 0 8px 25px rgba(128, 96, 232, 0.1);
+}
+
+/* Learning Roadmap */
+.learning-card {
+    margin-top: 25px;
+}
+
+.roadmap-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.roadmap-item {
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--background);
+    transition: border-color 0.3s, transform 0.3s;
+}
+
+.roadmap-item:hover {
+    border-color: var(--purple);
+    transform: translateY(-3px);
+}
+
+.roadmap-item h4 {
+    color: var(--purple);
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.roadmap-item p {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 0;
+}
+
+/* Certificate Gallery */
+.certificate-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.certificate-card {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.certificate-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--purple);
+}
+
+.certificate-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.certificate-preview {
+    display: block;
+    width: 100%;
+    height: 220px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--card);
+}
+
+.certificate-card h4 {
+    color: var(--text);
+    margin-top: 15px;
+    margin-bottom: 8px;
+    font-size: 17px;
+}
+
+.certificate-card p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.certificate-card .tag {
+    margin-top: 8px;
+}
+
+.certificate-link {
+    display: block;
+    text-align: center;
+    margin-top: 15px;
+    padding: 10px;
+    border: 1px solid var(--purple);
+    border-radius: 8px;
+    color: var(--purple);
+    font-size: 14px;
+    font-weight: bold;
+    transition: background 0.3s, color 0.3s;
+}
+
+.certificate-link:hover {
+    background: var(--primary);
+    color: white;
+}
+
+/* Contact Section */
+.contact-card {
+    background:
+        radial-gradient(
+            ellipse at top,
+            rgba(128, 96, 232, 0.1),
+            transparent 65%
+        ),
+        var(--card);
+
+    padding: 60px 25px;
+}
+
+.contact-card p {
+    max-width: 650px;
+    margin: 12px auto;
+    line-height: 1.8;
+}
+
+/* Custom Text Selection */
+::selection {
+    background: var(--primary);
+    color: white;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 10px;
+}
+
+/* Mobile Responsive Improvements */
+@media (max-width: 700px) {
+
+    .profile-photo-card {
+        max-width: 320px;
+    }
+
+    .profile-photo-card img {
+        height: 350px;
+    }
+
+    .roadmap-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .certificate-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-quote {
+        font-size: 14px;
+    }
+
+    .contact-card {
+        padding: 40px 20px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .card,
+    .roadmap-item,
+    .certificate-card,
+    .profile-photo-card img {
+        transition: none;
+    }
+
+}
+
+
+/* ========================================
+   EDUCATIONAL TRIP & MEMORIES
+======================================== */
+
+/* Educational Trip Banner */
+.trip-banner {
+    position: relative;
+    width: 100%;
+    height: 380px;
+    margin-top: 30px;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    overflow: hidden;
+}
+
+.trip-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.trip-banner:hover img {
+    transform: scale(1.04);
+}
+
+/* Banner Gradient and Text */
+.trip-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    padding: 35px;
+
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.9),
+        rgba(0, 0, 0, 0.25),
+        transparent
+    );
+
+    color: white;
+}
+
+.trip-badge {
+    display: inline-block;
+    background: var(--primary);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.trip-overlay h2 {
+    font-size: clamp(26px, 4vw, 40px);
+    line-height: 1.2;
+    margin-bottom: 10px;
+}
+
+.trip-overlay p {
+    font-size: 14px;
+    color: #dddddd;
+}
+
+/* Trip Description */
+.trip-description {
+    margin-top: 25px;
+}
+
+.trip-description h3 {
+    color: var(--text);
+    font-size: 23px;
+}
+
+.trip-description p {
+    line-height: 1.8;
+}
+
+.trip-description .tags {
+    margin-top: 20px;
+}
+
+/* Photo Gallery Heading */
+.gallery-heading {
+    margin-top: 45px;
+    margin-bottom: 25px;
+}
+
+.gallery-heading h3 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.gallery-heading p {
+    color: var(--muted);
+}
+
+/* Bento Photo Gallery */
+.memories-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* Individual Photo Card */
+.memory-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.memory-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--purple);
+    box-shadow: 0 10px 25px rgba(128, 96, 232, 0.15);
+}
+
+/* Featured Wide Photo */
+.memory-card:first-child {
+    grid-column: span 2;
+}
+
+/* Photo Styling */
+.memory-card a {
+    display: block;
+    overflow: hidden;
+}
+
+.memory-card img {
+    display: block;
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    cursor: pointer;
+    transition: transform 0.5s ease;
+}
+
+.memory-card:hover img {
+    transform: scale(1.07);
+}
+
+/* Photo Captions */
+.memory-info {
+    padding: 20px;
+}
+
+.memory-info h4 {
+    color: var(--text);
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.memory-info p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Personal Reflection */
+.trip-reflection {
+    margin-top: 30px;
+    padding: 30px;
+}
+
+.trip-reflection h3 {
+    font-size: 24px;
+    margin: 15px 0;
+}
+
+.trip-reflection p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.trip-reflection blockquote {
+    margin-top: 25px;
+    padding: 18px;
+    border-left: 4px solid var(--purple);
+    background: rgba(128, 96, 232, 0.08);
+    border-radius: 0 10px 10px 0;
+    font-style: italic;
+    color: var(--purple);
+}
+
+/* Tablet Responsive Layout */
+@media (max-width: 950px) {
+
+    .memories-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .trip-banner {
+        height: 320px;
+    }
+
+}
+
+/* Mobile Responsive Layout */
+@media (max-width: 700px) {
+
+    .memories-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .memory-card:first-child {
+        grid-column: span 1;
+    }
+
+    .trip-banner {
+        height: 300px;
+    }
+
+    .trip-overlay {
+        padding: 20px;
+    }
+
+    .memory-card img {
+        height: 230px;
+    }
+
+    .trip-reflection {
+        padding: 22px;
+    }
+
+    /* Keep the extra navigation link from crowding the menu */
+    .nav-links {
+        gap: 12px;
+    }
+
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+
+    .trip-banner img,
+    .memory-card,
+    .memory-card img {
+        transition: none;
+    }
+
+}
+
+
+/* ========================================
+   EDUCATION & ACHIEVEMENTS REDESIGN
+======================================== */
+
+/* Education Bento Grid */
+.education-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+    align-items: start;
+}
+
+/* Main Education Card */
+.education-main {
+    grid-column: span 2;
+    padding: 30px;
+    background:
+        radial-gradient(
+            ellipse at top right,
+            rgba(128, 96, 232, 0.12),
+            transparent 60%
+        ),
+        var(--card);
+}
+
+.education-main h3 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.education-main p {
+    max-width: 850px;
+    line-height: 1.8;
+}
+
+.education-main .tags {
+    margin-top: 20px;
+}
+
+/* Education Card Header */
+.education-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+/* Education Icons */
+.education-icon {
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    background: rgba(128, 96, 232, 0.15);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    font-size: 26px;
+}
+
+/* Enrollment Status */
+.education-status {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    background: rgba(34, 197, 94, 0.12);
+    color: #22a06b;
+    border: 1px solid rgba(34, 197, 94, 0.25);
+}
+
+.school-name {
+    color: var(--purple);
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+
+/* Information Cards */
+.education-info {
+    padding: 25px;
+}
+
+.education-info .education-icon {
+    margin-bottom: 20px;
+}
+
+.education-info h3 {
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+/* Coursework and Academic Skills */
+.education-list {
+    list-style: none;
+    margin-top: 15px;
+    padding: 0;
+}
+
+.education-list li {
+    position: relative;
+    padding: 12px 0 12px 23px;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.education-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--purple);
+    font-weight: bold;
+}
+
+.education-list li:last-child {
+    border-bottom: none;
+}
+
+/* Certificates Heading */
+.achievement-heading {
+    margin-top: 45px;
+    margin-bottom: 25px;
+}
+
+.achievement-heading h3 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.achievement-heading p {
+    color: var(--muted);
+}
+
+/* Certificate Cards Grid */
+.achievement-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* Individual Certificate Card */
+.achievement-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.achievement-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--purple);
+    box-shadow: 0 10px 30px rgba(128, 96, 232, 0.12);
+}
+
+/* Certificate Image and PDF */
+.achievement-media {
+    display: block;
+    width: 100%;
+    height: 290px;
+    background: var(--background);
+    overflow: hidden;
+    padding: 15px;
+}
+
+.achievement-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.achievement-media .certificate-preview {
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 8px;
+}
+
+/* Certificate Details */
+.achievement-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 25px;
+}
+
+.achievement-content .tag {
+    align-self: flex-start;
+    margin-bottom: 15px;
+}
+
+.achievement-content h3 {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.achievement-content h4 {
+    color: var(--purple);
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.achievement-content p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* Certificate Date */
+.achievement-date {
+    display: block;
+    margin-top: auto;
+    padding-top: 20px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Certificate Button */
+.achievement-content .certificate-link {
+    display: block;
+    text-align: center;
+    padding: 12px;
+    margin-top: 15px;
+    border: 1px solid var(--purple);
+    border-radius: 10px;
+    color: var(--purple);
+    font-size: 14px;
+    font-weight: bold;
+    transition: background 0.3s, color 0.3s;
+}
+
+.achievement-content .certificate-link:hover {
+    background: var(--primary);
+    color: white;
+}
+
+/* Mobile Responsive Layout */
+@media (max-width: 700px) {
+
+    .education-grid,
+    .achievement-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .education-main {
+        grid-column: span 1;
+        padding: 22px;
+    }
+
+    .education-main h3 {
+        font-size: 20px;
+    }
+
+    .education-info {
+        padding: 22px;
+    }
+
+    .achievement-media {
+        height: 250px;
+    }
+
+    .achievement-content {
+        padding: 20px;
+    }
+
+    .achievement-heading h3 {
+        font-size: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .achievement-card,
+    .achievement-content .certificate-link {
+        transition: none;
     }
 }

@@ -4,16 +4,257 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Developer Portfolio</title>
+
+    <meta name="description"
+          content="Tadashi Yamagami - BSIT Student and Aspiring Data Scientist.">
+
+    <title>Tadashi Yamagami | Portfolio</title>
+
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
+
+    <style>
+        /* Educational Trip Banner */
+        .trip-banner {
+            position: relative;
+            height: 380px;
+            margin-top: 30px;
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            overflow: hidden;
+        }
+
+        .trip-banner img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .trip-banner:hover img {
+            transform: scale(1.04);
+        }
+
+        .trip-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: flex-end;
+            padding: 35px;
+            background: linear-gradient(
+                to top,
+                rgba(0, 0, 0, 0.9),
+                rgba(0, 0, 0, 0.2),
+                transparent
+            );
+            color: white;
+        }
+
+        .trip-overlay h2 {
+            font-size: clamp(26px, 4vw, 42px);
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+
+        .trip-overlay p {
+            color: #dddddd;
+            font-size: 14px;
+        }
+
+        .trip-badge {
+            background: var(--primary);
+            color: white;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        /* Trip Description */
+        .trip-description {
+            margin-top: 25px;
+        }
+
+        .trip-description p {
+            line-height: 1.8;
+        }
+
+        .trip-description .tags {
+            margin-top: 20px;
+        }
+
+        /* Gallery Heading */
+        .gallery-heading {
+            margin: 40px 0 25px;
+        }
+
+        .gallery-heading h3 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .gallery-heading p {
+            color: var(--muted);
+        }
+
+        /* Memories Bento Grid */
+        .memories-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .memory-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            overflow: hidden;
+            transition: transform 0.3s ease,
+                        border-color 0.3s ease,
+                        box-shadow 0.3s ease;
+        }
+
+        .memory-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--purple);
+            box-shadow: 0 10px 25px rgba(128, 96, 232, 0.15);
+        }
+
+        .memory-card:first-child {
+            grid-column: span 2;
+        }
+
+        .memory-card a {
+            display: block;
+            overflow: hidden;
+        }
+
+        .memory-card img {
+            display: block;
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            cursor: pointer;
+            transition: transform 0.5s ease;
+        }
+
+        .memory-card:hover img {
+            transform: scale(1.07);
+        }
+
+        .memory-info {
+            padding: 20px;
+        }
+
+        .memory-info h4 {
+            color: var(--text);
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .memory-info p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* Personal Reflection */
+        .trip-reflection {
+            margin-top: 30px;
+        }
+
+        .trip-reflection h3 {
+            font-size: 24px;
+            margin: 15px 0;
+        }
+
+        .trip-reflection p {
+            line-height: 1.8;
+        }
+
+        .trip-reflection blockquote {
+            margin-top: 25px;
+            padding: 20px;
+            border-left: 4px solid var(--purple);
+            background: rgba(128, 96, 232, 0.08);
+            border-radius: 0 10px 10px 0;
+            font-style: italic;
+            color: var(--purple);
+        }
+
+        /* Certificate PDF Preview */
+        .certificate-preview {
+            display: block;
+            width: 100%;
+            height: 250px;
+            border: none;
+            border-radius: 8px;
+            background: var(--background);
+        }
+
+        /* Navigation spacing */
+        .nav-links {
+            gap: 16px;
+        }
+
+        /* Tablet Layout */
+        @media (max-width: 950px) {
+            .memories-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .trip-banner {
+                height: 320px;
+            }
+        }
+
+        /* Mobile Layout */
+        @media (max-width: 700px) {
+            .memories-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .memory-card:first-child {
+                grid-column: span 1;
+            }
+
+            .trip-banner {
+                height: 300px;
+            }
+
+            .trip-overlay {
+                padding: 20px;
+            }
+
+            .memory-card img {
+                height: 230px;
+            }
+        }
+
+        /* Reduce Motion */
+        @media (prefers-reduced-motion: reduce) {
+            .trip-banner img,
+            .memory-card,
+            .memory-card img {
+                transition: none;
+            }
+        }
+    </style>
+
 </head>
+
 <body>
 
     <!-- Navigation -->
     <header>
         <nav class="navbar">
-            <a href="#home" class="logo">dev<span>.</span></a>
+
+            <a href="#home" class="logo">Tadashi<span>.</span></a>
 
             <ul class="nav-links" id="navLinks">
                 <li><a href="#home">Home</a></li>
@@ -21,13 +262,21 @@
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#education">Education</a></li>
+                <li><a href="#memories">Memories</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
 
             <div class="nav-buttons">
-                <button id="themeToggle" aria-label="Switch theme">☀</button>
-                <button id="menuToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+
+                <button id="themeToggle"
+                        aria-label="Switch theme">☀</button>
+
+                <button id="menuToggle"
+                        aria-label="Toggle menu"
+                        aria-expanded="false">☰</button>
+
             </div>
+
         </nav>
     </header>
 
@@ -35,172 +284,757 @@
 
         <!-- Home Section -->
         <section id="home" class="hero">
+
             <div class="hero-content">
-                <p class="section-label">BSIT STUDENT · DEVELOPER IN PROGRESS</p>
 
-                <h1>Hi, I'm<br><span>Tadashi Yamagami.</span></h1>
+                <p class="section-label">
+                    BSIT STUDENT · ASPIRING DATA SCIENTIST
+                </p>
 
-                <h2 class="role">Aspiring Data Scientist<span class="cursor"></span></h2>
+                <h1>
+                    Hi, I'm<br>
+                    <span>Tadashi Yamagami.</span>
+                </h1>
+
+                <h2 class="role">
+                    Turning Data Into Meaningful Insights
+                    <span class="cursor">_</span>
+                </h2>
 
                 <p class="description">
-                    I enjoy turning ideas into responsive websites
-                    and intuitive mobile applications. I'm learning,
-                    building, and improving one project at a time.
+                    I'm an Information Technology student with a growing
+                    passion for data science, technology, and problem-solving.
+                    I enjoy discovering patterns, exploring information,
+                    and developing practical solutions that turn data into
+                    meaningful insights.
+                </p>
+
+                <p class="hero-quote">
+                    "Stay curious, keep learning, and let data tell its story."
                 </p>
 
                 <div class="buttons">
-                    <a href="#projects" class="btn primary">Explore My Work</a>
-                    <button id="resumeButton" class="btn secondary">My Resume</button>
-                </div>
-            </div>
 
-            <div class="code-card">
-                <div class="code-header">
-                    <span class="circle red"></span>
-                    <span class="circle yellow"></span>
-                    <span class="circle green"></span>
-                    <small>portfolio.js</small>
+                    <a href="#projects" class="btn primary">
+                        Explore My Work
+                    </a>
+
+                    <button id="resumeButton" class="btn secondary">
+                        My Resume
+                    </button>
+
                 </div>
 
-                <pre><span class="purple">const</span> developer = {
-  name: <span class="green-text">"Tadashi Yamagami"</span>,
-  course: <span class="green-text">"BSIT"</span>,
-  focus: <span class="green-text">"Data Science"</span>,
-  learning: <span class="purple">true</span>,
-  passion: <span class="green-text">"Solving puzzles + Constant Learning"</span>
-};</pre>
-
-                <div class="code-footer">● Ready to build</div>
             </div>
+
+            <!-- Profile Picture -->
+            <figure class="code-card profile-photo-card">
+
+                <img src="Profile/profile-photo.jpg"
+                     alt="Portrait of Tadashi Yamagami">
+
+                <figcaption class="profile-caption">
+
+                    <h3>Tadashi Yamagami</h3>
+
+                    <p>BSIT Student | Aspiring Data Scientist</p>
+
+                </figcaption>
+
+            </figure>
+
         </section>
 
         <!-- About Section -->
         <section id="about" class="section">
+
             <p class="section-label">01 / ABOUT ME</p>
-            <h2 class="section-title">Get to know me.</h2>
+
+            <h2 class="section-title">Beyond the Code.</h2>
+
+            <p class="description">
+                A curious mind with a passion for technology,
+                data, and continuous learning.
+            </p>
 
             <div class="about-grid">
+
+                <!-- Personal Introduction -->
                 <div class="card">
+
                     <h3>Who I Am</h3>
+
                     <p>
                         I am a Bachelor of Science in Information Technology
-                        student passionate about analyzing data and 
-                        building solutions that make a difference. I enjoy exploring new technologies
-                        and applying them to real-world problems. 
-
+                        student at Holy Cross of Davao College, with a strong
+                        interest in data science, programming, and database
+                        management.
                     </p>
+
                     <p>
-                        My goal is to turn messy, raw data into clear insights 
-                        and working models that help people make smarter decisions 
-                        and solve real problems.
+                        I enjoy exploring how technology can transform raw
+                        information into valuable insights. Through academic
+                        projects and independent learning, I continue to develop
+                        my analytical thinking and technical abilities.
                     </p>
+
+                    <p>
+                        I believe that every problem is an opportunity to learn,
+                        improve, and create something meaningful.
+                    </p>
+
                 </div>
 
+                <!-- Interests -->
                 <div class="card">
-                    <h3>My Interests</h3>
+
+                    <h3>What Drives Me</h3>
+
                     <ul class="interest-list">
-                        <li>Enjoying messy problem-solving</li>
-                        <li>Spotting patterns in numbers</li>
-                        <li>Using data to guide real-world decisions</li>
+                        <li>Data Analysis and Visualization</li>
+                        <li>Logical and Analytical Problem-Solving</li>
                         <li>Database Management</li>
-                        <li>Learning New Technologies</li>
+                        <li>Exploring Machine Learning Concepts</li>
+                        <li>Discovering Patterns and Trends</li>
+                        <li>Continuous Learning and Innovation</li>
                     </ul>
+
                 </div>
+
+                <!-- Career Goals -->
+                <div class="card">
+
+                    <h3>My Career Goal</h3>
+
+                    <p>
+                        My goal is to become a skilled data scientist who
+                        can transform complex datasets into clear, actionable
+                        insights and develop solutions that support better
+                        decision-making.
+                    </p>
+
+                    <p>
+                        I aspire to contribute to innovative projects that
+                        use technology and data to solve real-world challenges.
+                    </p>
+
+                </div>
+
+                <!-- Current Learning -->
+                <div class="card">
+
+                    <h3>Currently Exploring</h3>
+
+                    <p>
+                        I am interested in expanding my knowledge of Python,
+                        SQL, statistics, data visualization, and machine learning
+                        while strengthening my foundation in programming.
+                    </p>
+
+                    <div class="tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">SQL</span>
+                        <span class="tag">Statistics</span>
+                        <span class="tag">Data Science</span>
+                    </div>
+
+                </div>
+
             </div>
+
         </section>
 
         <!-- Skills Section -->
         <section id="skills" class="section">
+
             <p class="section-label">02 / TOOLKIT</p>
+
             <h2 class="section-title">Skills & Technologies</h2>
-            <p class="description">Technologies I have explored through coursework and practice.</p>
+
+            <p class="description">
+                A growing collection of programming languages,
+                development tools, and technologies that I have explored
+                through academic projects, hands-on exercises, and independent
+                learning. I continuously work toward strengthening my technical
+                and analytical skills.
+            </p>
 
             <div class="skills-grid">
-                <div class="skill-card"><span>H5</span>HTML</div>
-                <div class="skill-card"><span>CSS</span>CSS</div>
-                <div class="skill-card"><span>JS</span>JavaScript</div>
-                <div class="skill-card"><span>RN</span>React Native</div>
-                <div class="skill-card"><span>PY</span>Python</div>
-                <div class="skill-card"><span>PHP</span>PHP</div>
-                <div class="skill-card"><span>SQL</span>MySQL</div>
-                <div class="skill-card"><span>JV</span>Java</div>
-                <div class="skill-card"><span>GIT</span>Git & GitHub</div>
-                <div class="skill-card"><span>VS</span>VS Code</div>
+
+                <div class="skill-card">
+                    <span>PY</span>Python
+                </div>
+
+                <div class="skill-card">
+                    <span>SQL</span>MySQL
+                </div>
+
+                <div class="skill-card">
+                    <span>H5</span>HTML
+                </div>
+
+                <div class="skill-card">
+                    <span>CSS</span>CSS
+                </div>
+
+                <div class="skill-card">
+                    <span>JS</span>JavaScript
+                </div>
+
+                <div class="skill-card">
+                    <span>RN</span>React Native
+                </div>
+
+                <div class="skill-card">
+                    <span>PHP</span>PHP
+                </div>
+
+                <div class="skill-card">
+                    <span>JV</span>Java
+                </div>
+
+                <div class="skill-card">
+                    <span>GIT</span>Git & GitHub
+                </div>
+
+                <div class="skill-card">
+                    <span>VS</span>VS Code
+                </div>
+
             </div>
+
+            <!-- Learning Goals -->
+            <div class="card learning-card">
+
+                <h3>My Learning Roadmap</h3>
+
+                <p>
+                    As an aspiring data scientist, I aim to develop
+                    stronger skills in the following areas.
+                </p>
+
+                <div class="roadmap-grid">
+
+                    <div class="roadmap-item">
+
+                        <h4>01. Data Analysis</h4>
+
+                        <p>
+                            Cleaning, organizing, and interpreting datasets
+                            to identify meaningful patterns.
+                        </p>
+
+                    </div>
+
+                    <div class="roadmap-item">
+
+                        <h4>02. Statistics</h4>
+
+                        <p>
+                            Understanding statistical concepts to support
+                            accurate and informed conclusions.
+                        </p>
+
+                    </div>
+
+                    <div class="roadmap-item">
+
+                        <h4>03. Data Visualization</h4>
+
+                        <p>
+                            Presenting complex information through clear
+                            charts, graphs, and dashboards.
+                        </p>
+
+                    </div>
+
+                    <div class="roadmap-item">
+
+                        <h4>04. Machine Learning</h4>
+
+                        <p>
+                            Exploring algorithms and predictive models
+                            for solving data-driven problems.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
         </section>
 
         <!-- Projects Section -->
         <section id="projects" class="section">
+
             <p class="section-label">03 / SELECTED WORK</p>
+
             <h2 class="section-title">Featured Projects</h2>
-            <p class="description">A collection of my academic projects and learning experiences.</p>
+
+            <p class="description">
+                Explore a collection of academic and personal projects
+                that reflect my journey in information technology.
+                Each project represents an opportunity to apply theoretical
+                knowledge, overcome technical challenges, and develop
+                practical solutions.
+            </p>
 
             <div class="filters">
-                <button class="filter-btn active" data-filter="All">All</button>
-                <button class="filter-btn" data-filter="Web">Web</button>
-                <button class="filter-btn" data-filter="Mobile">Mobile</button>
-                <button class="filter-btn" data-filter="Networking">Networking</button>
-                <button class="filter-btn" data-filter="Database">Database</button>
-                <button class="filter-btn" data-filter="Desktop">Desktop</button>
-                <button class="filter-btn" data-filter="Hardware">Hardware</button>
+
+                <button class="filter-btn active"
+                        data-filter="All">All</button>
+
+                <button class="filter-btn"
+                        data-filter="Web">Web</button>
+
+                <button class="filter-btn"
+                        data-filter="Mobile">Mobile</button>
+
+                <button class="filter-btn"
+                        data-filter="Networking">Networking</button>
+
+                <button class="filter-btn"
+                        data-filter="Database">Database</button>
+
+                <button class="filter-btn"
+                        data-filter="Desktop">Desktop</button>
+
+                <button class="filter-btn"
+                        data-filter="Hardware">Hardware</button>
+
             </div>
 
             <div class="projects-grid" id="projectContainer">
-                <!-- Project cards are generated by JavaScript -->
+
+                <!-- Project cards generated by JavaScript -->
+
             </div>
+
         </section>
 
-        <!-- Education Section -->
-        <section id="education" class="section">
-            <p class="section-label">04 / MY JOURNEY</p>
-            <h2 class="section-title">Education & Certificates</h2>
+<!-- Education Section -->
+<section id="education" class="section">
 
-            <div class="about-grid">
-                <div class="card">
-                    <span class="tag">Current Education</span>
-                    <h3>Bachelor of Science in Information Technology</h3>
-                    <p>Holy Cross of Davao College</p>
-                    <p>College Student</p>
-                    <p>[Academic Year]</p>
-                </div>
+    <p class="section-label">04 / MY JOURNEY</p>
 
-                <div class="card">
-                    <span class="tag">Achievements</span>
-                    <h3>Certificates & Training</h3>
-                    <p>Add your certificates, seminars, workshops, and academic achievements here.</p>
-                </div>
+    <h2 class="section-title">Education & Achievements</h2>
+
+    <p class="description">
+        Building a strong academic foundation through continuous
+        learning, practical experiences, and a commitment to
+        personal and professional development.
+    </p>
+
+    <div class="education-grid">
+
+        <!-- Main Education Card -->
+        <div class="card education-main">
+
+            <div class="education-top">
+
+                <div class="education-icon">🎓</div>
+
+                <span class="education-status">
+                    Currently Enrolled
+                </span>
+
             </div>
+
+            <h3>Bachelor of Science in Information Technology</h3>
+
+            <h4 class="school-name">
+                Holy Cross of Davao College
+            </h4>
+
+            <p>
+                Pursuing a degree in Information Technology with
+                a growing interest in data science, programming,
+                database management, and analytical problem-solving.
+            </p>
+
+            <p>
+                My academic journey provides opportunities to apply
+                theoretical concepts through practical projects,
+                research, and hands-on learning experiences.
+            </p>
+
+            <div class="tags">
+                <span class="tag">Information Technology</span>
+                <span class="tag">Data Science</span>
+                <span class="tag">Higher Education</span>
+            </div>
+
+        </div>
+
+        <!-- Relevant Coursework -->
+        <div class="card education-info">
+
+            <div class="education-icon">📚</div>
+
+            <h3>Relevant Coursework</h3>
+
+            <p>
+                Academic subjects that contribute to my technical
+                knowledge and career development.
+            </p>
+
+            <ul class="education-list">
+
+                <li>Computer Programming</li>
+                <li>Database Management Systems</li>
+                <li>Web Development</li>
+                <li>Computer Networking</li>
+                <li>Probability and Statistics</li>
+                <li>Information Management</li>
+
+            </ul>
+
+        </div>
+
+        <!-- Academic Development -->
+        <div class="card education-info">
+
+            <div class="education-icon">💡</div>
+
+            <h3>Academic Development</h3>
+
+            <p>
+                Essential abilities I continue to strengthen
+                through academic responsibilities and projects.
+            </p>
+
+            <ul class="education-list">
+
+                <li>Analytical and Critical Thinking</li>
+                <li>Technical Problem-Solving</li>
+                <li>Research and Data Interpretation</li>
+                <li>Teamwork and Collaboration</li>
+                <li>Time Management and Adaptability</li>
+                <li>Continuous Learning</li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+    <!-- Certificates Heading -->
+    <div class="achievement-heading">
+
+        <h3>Certificates & Training</h3>
+
+        <p>
+            Recognitions that represent my participation in
+            educational activities and commitment to expanding
+            my knowledge beyond regular coursework.
+        </p>
+
+    </div>
+
+    <div class="achievement-grid">
+
+        <!-- Certificate 1 -->
+        <article class="achievement-card">
+
+            <a href="assets/certificates/certificate1.jpg"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="achievement-media">
+
+                <img src="assets/certificates/certificate1.jpg"
+                     alt="Educational Tour Certificate of Completion"
+                     loading="lazy">
+
+            </a>
+
+            <div class="achievement-content">
+
+                <span class="tag">Educational Experience</span>
+
+                <h3>Certificate of Completion</h3>
+
+                <h4>World of Adventures Travel and Tours</h4>
+
+                <p>
+                    Awarded for participation in the Davao
+                    Educational Tour, highlighting the importance
+                    of experiential learning and gaining
+                    perspectives beyond the classroom.
+                </p>
+
+                <span class="achievement-date">
+                    Issued: November 25, 2026
+                </span>
+
+                <a class="certificate-link"
+                   href="assets/certificates/certificate1.jpg"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    View Certificate
+
+                </a>
+
+            </div>
+
+        </article>
+
+        <!-- Certificate 2 -->
+        <article class="achievement-card">
+
+            <div class="achievement-media">
+
+                <object
+                    class="certificate-preview"
+                    data="assets/certificates/networking-basics-certificate.pdf"
+                    type="application/pdf"
+                    aria-label="Cisco Networking Basics Certificate">
+
+                    <p>
+                        PDF preview unavailable.
+
+                        <a href="assets/certificates/networking-basics-certificate.pdf"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            Open Certificate
+
+                        </a>
+
+                    </p>
+
+                </object>
+
+            </div>
+
+            <div class="achievement-content">
+
+                <span class="tag">Technical Training</span>
+
+                <h3>Networking Basics</h3>
+
+                <h4>Cisco Networking Academy</h4>
+
+                <p>
+                    Recognizes completion of foundational training
+                    in computer networking concepts, network
+                    communication, connectivity, and essential
+                    networking principles.
+                </p>
+
+                <span class="achievement-date">
+                    Issued: May 23, 2026
+                </span>
+
+                <a class="certificate-link"
+                   href="assets/certificates/networking-basics-certificate.pdf"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    View Certificate
+
+                </a>
+
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+        <!-- Educational Trip and Memories Section -->
+        <section id="memories" class="section">
+
+            <p class="section-label">05 / EXPERIENCES & MEMORIES</p>
+
+            <h2 class="section-title">Beyond the Classroom.</h2>
+
+            <p class="description">
+                Learning is not limited to the four corners of a classroom.
+                Every experience offers an opportunity to discover something
+                new, gain different perspectives, and create meaningful memories.
+            </p>
+
+            <div class="trip-banner">
+
+                <img src="assets/memories/trip1.jpg"
+                     alt="Educational trip in Davao"
+                     loading="lazy">
+
+                <div class="trip-overlay">
+                    <span class="trip-badge">Educational Experience</span>
+                    <h2>Davao Educational Tour 2026</h2>
+                    <p>November 25, 2026 | Davao, Philippines</p>
+                </div>
+
+            </div>
+
+            <div class="trip-description card">
+
+                <h3>A Journey of Learning and Discovery</h3>
+
+                <p>
+                    Our educational trip provided an opportunity to explore
+                    learning beyond traditional classroom discussions.
+                    It encouraged me to appreciate new experiences, connect
+                    academic knowledge with real-world perspectives, and
+                    develop a deeper sense of curiosity.
+                </p>
+
+                <p>
+                    Beyond the educational activities, this journey represents
+                    memorable moments shared with classmates, opportunities
+                    for personal growth, and experiences that inspire me to
+                    continue learning.
+                </p>
+
+                <div class="tags">
+                    <span class="tag">Educational Tour</span>
+                    <span class="tag">Experiential Learning</span>
+                    <span class="tag">Personal Growth</span>
+                    <span class="tag">Teamwork</span>
+                </div>
+
+            </div>
+
+            <div class="gallery-heading">
+                <h3>Captured Moments</h3>
+                <p>
+                    A collection of memories that tell the story of our journey.
+                    Click any photo to view it in full size.
+                </p>
+            </div>
+
+            <div class="memories-grid">
+
+                <div class="memory-card">
+                    <a href="assets/memories/trip1.jpg"
+                       target="_blank" rel="noopener noreferrer">
+                        <img src="assets/memories/trip1.jpg"
+                             alt="The beginning of our educational journey"
+                             loading="lazy">
+                    </a>
+                    <div class="memory-info">
+                        <h4>The Beginning</h4>
+                        <p>A new journey filled with opportunities to learn.</p>
+                    </div>
+                </div>
+
+                <div class="memory-card">
+                    <a href="assets/memories/trip2.jpg"
+                       target="_blank" rel="noopener noreferrer">
+                        <img src="assets/memories/trip2.jpg"
+                             alt="Educational trip experience"
+                             loading="lazy">
+                    </a>
+                    <div class="memory-info">
+                        <h4>Learning Beyond the Classroom</h4>
+                        <p>Discovering new perspectives through experience.</p>
+                    </div>
+                </div>
+
+                <div class="memory-card">
+                    <a href="assets/memories/trip3.jpg"
+                       target="_blank" rel="noopener noreferrer">
+                        <img src="assets/memories/trip3.jpg"
+                             alt="Memories with classmates"
+                             loading="lazy">
+                    </a>
+                    <div class="memory-info">
+                        <h4>Shared Experiences</h4>
+                        <p>Creating meaningful memories with classmates.</p>
+                    </div>
+                </div>
+
+                <div class="memory-card">
+                    <a href="assets/memories/trip4.jpg"
+                       target="_blank" rel="noopener noreferrer">
+                        <img src="assets/memories/trip4.jpg"
+                             alt="Exploring new environments"
+                             loading="lazy">
+                    </a>
+                    <div class="memory-info">
+                        <h4>Exploring New Places</h4>
+                        <p>Finding inspiration in unfamiliar environments.</p>
+                    </div>
+                </div>
+
+                <div class="memory-card">
+                    <a href="assets/memories/trip5.jpg"
+                       target="_blank" rel="noopener noreferrer">
+                        <img src="assets/memories/trip5.jpg"
+                             alt="Educational tour highlights"
+                             loading="lazy">
+                    </a>
+                    <div class="memory-info">
+                        <h4>Moments Worth Remembering</h4>
+                        <p>Appreciating the experiences along the way.</p>
+                    </div>
+                </div>
+
+                <div class="memory-card">
+                    <a href="assets/memories/trip6.jpg"
+                       target="_blank" rel="noopener noreferrer">
+                        <img src="assets/memories/trip6.jpg"
+                             alt="Memorable educational journey"
+                             loading="lazy">
+                    </a>
+                    <div class="memory-info">
+                        <h4>An Unforgettable Journey</h4>
+                        <p>Taking home memories, knowledge, and inspiration.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="trip-reflection card">
+                <span class="tag">Personal Reflection</span>
+                <h3>What This Journey Taught Me</h3>
+                <p>
+                    This experience reminded me that education is not only
+                    about acquiring technical knowledge but also about
+                    developing curiosity, adaptability, collaboration, and
+                    an appreciation for different perspectives.
+                </p>
+                <p>
+                    As an aspiring data scientist, I believe that being open
+                    to new experiences and continuously asking questions are
+                    important parts of becoming a better learner and
+                    problem-solver.
+                </p>
+                <blockquote>
+                    "Every journey offers a new perspective, and every
+                    experience is an opportunity to grow."
+                </blockquote>
+            </div>
+
         </section>
 
-        <!-- Contact Section -->
-        <section id="contact" class="section">
-            <div class="contact-card">
-                <p class="section-label">05 / CONTACT</p>
-                <h2 class="section-title">Let's build something.</h2>
-                <p>Interested in collaborating or connecting with me?</p>
-
-                <div class="buttons contact-buttons">
-                    <button class="btn primary" data-contact="Email">Email Me</button>
-                    <button class="btn secondary" data-contact="GitHub">GitHub</button>
-                    <button class="btn secondary" data-contact="LinkedIn">LinkedIn</button>
-                </div>
-
-                <p id="contactMessage" aria-live="polite"></p>
-            </div>
-        </section>
 
     </main>
 
     <!-- Footer -->
     <footer>
-        <p>© 2026 Your Name. Built with HTML, CSS, and JavaScript.</p>
+
+        <p>
+            © 2026 Tadashi Yamagami.
+            Designed with curiosity and purpose.
+        </p>
+
         <a href="#home">Back to Top ↑</a>
+
     </footer>
 
     <!-- Project Details Popup -->
     <dialog id="projectModal">
-        <button id="closeModal" aria-label="Close project details">×</button>
+
+        <button id="closeModal"
+                aria-label="Close project details">×</button>
+
         <div id="modalContent"></div>
+
     </dialog>
 
 </body>

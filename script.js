@@ -41,7 +41,7 @@ const projects = [
         image: "",
         description: "A network automation project for creating, viewing, updating, and deleting VLAN configurations.",
         technologies: ["Python", "YAML", "EVE-NG"],
-        github: "",
+        github: "https://github.com/Soraaa21/Networking_Project",
         demo: ""
     },
     {
@@ -51,7 +51,7 @@ const projects = [
         image: "",
         description: "An academic database system exploring structured data and record management.",
         technologies: ["SQL", "Database Design"],
-        github: "",
+        github: "https://github.com/tsardkdkr/IM101-DavSam-Harvest-House?fbclid=IwY2xjawWTDllleHRuA2FlbQIxMABwZG9mBWJyaWQRMUpuTkpoSGVIYWpuNEw2YjVzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEf93Kd1xd6RYfx33cdxWK009auA1K-jAr_IVGr1bGnRNw9VqsAEAPqClTuoSg_aem_A09Z7O5PRSphYuoRQ0Gn6w",
         demo: ""
     },
     {
